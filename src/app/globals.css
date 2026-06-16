@@ -3,24 +3,47 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --beige: #f7f3f0;
+  --beige-dark: #ede8e3;
+  --green-light: #d4e4d4;
+  --green-dark: #5a8a5a;
+  --gray-light: #f5f5f5;
+  --gray-border: #e5e5e5;
+  --gray-text: #6b7280;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-beige: var(--beige);
+  --color-beige-dark: var(--beige-dark);
+  --color-green-light: var(--green-light);
+  --color-green-dark: var(--green-dark);
+  --color-gray-light: var(--gray-light);
+  --color-gray-border: var(--gray-border);
+  --color-gray-text: var(--gray-text);
+  --font-sans: var(--font-inter);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
 }
